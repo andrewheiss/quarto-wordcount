@@ -7,6 +7,6 @@ Here are four words.
 
 ::: {.no-count}
 
-Here are seven words that aren't counted.
+Here are seven words that aren't counted.^[And five in a footnote.]
 
 :::

@@ -388,13 +388,14 @@ function Pandoc(el)
   -- Count abstract from metadata
   count_abstract_words(el.meta)
 
+  -- Remove tables, images, and {.no-count} contents
+  local untabled = remove_all_tables_images(el.blocks)
+
   -- Get all notes
-  local all_notes = get_all_notes(el.blocks)
+  local all_notes = get_all_notes(untabled)
   -- Count words in notes
   pandoc.walk_block(pandoc.Div(all_notes), note_count)
 
-  -- Remove tables, images, and {.no-count} contents
-  local untabled = remove_all_tables_images(el.blocks)
   -- Next, remove notes
   local unnote = remove_all_notes(untabled)
 
